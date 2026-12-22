@@ -25,3 +25,11 @@ def test_hello(client):
     response = client.get('/hello/')
     assert response.status_code == 200
     assert response.content == b'Hello World!'
+
+
+@pytest.mark.django_db
+def test_admin(admin_client):
+    post = PostFactory()
+    response = admin_client.get('/admin/blog/post/')
+    assert response.status_code == 200
+    assert post.title in response.content.decode()
