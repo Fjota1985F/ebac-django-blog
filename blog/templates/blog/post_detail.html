@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} | Portfólio</title>
+  <style>
+    body { margin:0; background:#f8f5ee; color:#122f3c; font:18px/1.6 system-ui; }
+    main { max-width:720px; margin:auto; padding:6vw; }
+    h1 { font:normal clamp(38px,7vw,72px)/1.1 Georgia; }
+    a { color:#096656; text-underline-offset:5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="{% url 'portfolio' %}">Voltar ao portfólio</a></nav>
+    <article>
+      <h1>{{ post.title }}</h1>
+      <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'d/m/Y' }}</time>
+      {{ post.content|linebreaks }}
+    </article>
+  </main>
+</body>
+</html>

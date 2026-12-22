@@ -27,6 +27,7 @@
   <h2>Notas de estudo</h2>
   {% for post in posts %}
   <article><time>{{ post.created_at|date:"d/m/Y" }}</time>
-    <h3>{{ post.title }}</h3>{{ post.content|linebreaks }}</article>
+    <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+    {{ post.content|truncatewords:25|linebreaks }}</article>
   {% empty %}<p>Ainda não há notas publicadas.</p>{% endfor %}
 </main></body></html>
