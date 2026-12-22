@@ -19,3 +19,9 @@ def test_rascunho():
     assert str(persisted) == post.title
     assert persisted.content == post.content
     assert persisted.created_at
+
+
+def test_hello(client):
+    response = client.get('/hello/')
+    assert response.status_code == 200
+    assert response.content == b'Hello World!'
