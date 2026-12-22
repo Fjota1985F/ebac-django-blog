@@ -33,3 +33,11 @@ def test_admin(admin_client):
     response = admin_client.get('/admin/blog/post/')
     assert response.status_code == 200
     assert post.title in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_portfolio(client):
+    PostFactory(title='Privado')
+    PostFactory(title='Público', published=True)
+    pagina = client.get('/').content.decode()
+    assert 'Público' in pagina and 'Privado' not in pagina

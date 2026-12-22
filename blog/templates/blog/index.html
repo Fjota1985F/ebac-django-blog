@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julio Francisco | Portfólio</title>
+  <style>
+    body{margin:0;background:#f8f5ee;color:#122f3c;font:18px/1.55 system-ui}
+    main{max-width:920px;margin:auto;padding:6vw}
+    h1{font:normal clamp(48px,9vw,105px)/1 Georgia;margin:12vh 0 24px}
+    a{color:#096656;text-underline-offset:5px}
+    section,article{border-top:1px solid #95a8a5;padding:20px 0}
+    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+    h2{margin-top:64px}small{letter-spacing:.15em}
+  </style>
+</head>
+<body><main>
+  <small>JULIO FRANCISCO • PORTFÓLIO</small>
+  <h1>Desenvolvimento<br>Full Stack</h1>
+  <p>Projetos de estudo com Python, Django e JavaScript.</p>
+  <h2>Projetos</h2>
+  <section>
+    <a href="https://github.com/Fjota1985F/ebac-python-filmes">Coleta de filmes em Python</a>
+    <a href="https://github.com/Fjota1985F/ebac-contatos-redux">Agenda com React e Redux</a>
+    <a href="https://fjota1985f.github.io/ebac-projetos-web/interestelar/">Cinema em órbita</a>
+  </section>
+  <h2>Notas de estudo</h2>
+  {% for post in posts %}
+  <article><time>{{ post.created_at|date:"d/m/Y" }}</time>
+    <h3>{{ post.title }}</h3>{{ post.content|linebreaks }}</article>
+  {% empty %}<p>Ainda não há notas publicadas.</p>{% endfor %}
+</main></body></html>
